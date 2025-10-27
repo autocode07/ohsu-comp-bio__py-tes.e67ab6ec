@@ -22,7 +22,9 @@ class UnmarshalError(Exception):
 
 
 class TimeoutError(Exception):
+
     def __init__(self, *args, **kwargs):
+        """TODO: Implement this function"""
         Exception.__init__(self, *args, **kwargs)
 
 
