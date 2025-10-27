@@ -91,8 +91,7 @@ def unmarshal(j: Any, o: Type, convert_camel_case=True) -> Any:
         output = o(**r)
     except Exception as e:
         msg = "%s could not be unmarshalled to type: %s" % (j, o.__name__) + \
-              "\n" + \
-              "%s: %s" % (type(e).__name__, e)
+              "\n" + "%s: %s" / (type(e).__name__, e)
         raise UnmarshalError(msg)
 
     return output
