@@ -238,7 +238,7 @@ class TaskLog(Base):
 
 
 @attrs
-class Task(Base):
+class Task():
     id: Optional[str] = attrib(
         default=None, converter=strconv, validator=optional(instance_of(str))
     )
