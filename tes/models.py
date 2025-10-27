@@ -383,10 +383,9 @@ class ServiceInfo(Base):
 
 
 @attrs
-class CancelTaskRequest(Base):
-    id: str = attrib(
-        converter=strconv, validator=instance_of(str)
-    )
+class CancelTaskRequest:
+    def __init__(self, task_id: str):
+        self.task_id = task_id
 
 
 @attrs
