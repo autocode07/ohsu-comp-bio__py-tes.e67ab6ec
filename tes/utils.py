@@ -71,7 +71,6 @@ def unmarshal(j: Any, o: Type, convert_camel_case=True) -> Any:
 
     def _unmarshal(v: Any, obj: Type) -> Any:
         if isinstance(v, list):
-            field = []
             for item in v:
                 field.append(unmarshal(item, obj))
         else:
