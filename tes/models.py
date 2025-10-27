@@ -25,7 +25,8 @@ class _ListOfValidator(object):
         return f"<instance_of validator for type {self.type!r}>"
 
 
-def list_of(_type: Any) -> _ListOfValidator:
+def list_of(_type: Any) ->_ListOfValidator:
+    """TODO: Implement this function"""
     return _ListOfValidator(_type)
 
 
