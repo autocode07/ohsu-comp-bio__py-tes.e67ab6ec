@@ -41,10 +41,8 @@ def append_suffixes_to_url(
     return compiled_paths
 
 
-def send_request(
-    paths: List[str], method: str = 'get',
-    kwargs_requests: Optional[Dict[str, Any]] = None, **kwargs: Any
-) -> requests.Response:
+def send_request(paths: List[str], method: str='get', kwargs_requests:
+    Optional[Dict[str, Any]]=None, **kwargs: Any) ->requests.Response:
     """Send request to a list of URLs, returning the first valid response.
 
     Args:
@@ -66,28 +64,56 @@ def send_request(
             404 status code and no other 4xx or 5xx status codes are received.
         ValueError: If an unsupported HTTP method is provided.
     """
+    # Validate HTTP method
+    supported_methods = ['get', 'post', 'put', 'delete']
+    if method.lower() not in supported_methods:
+        raise ValueError(f"Unsupported HTTP method: {method}. Must be one of {supported_methods}")
+    
+    # Prepare requests kwargs
     if kwargs_requests is None:
         kwargs_requests = {}
-    if method not in ('get', 'post', 'put', 'delete'):
-        raise ValueError(f"Unsupported HTTP method: {method}")
-
-    response: requests.Response = requests.Response()
-    http_exceptions: Dict[str, Exception] = {}
+    
+    # Track errors for proper exception handling
+    had_404 = False
+    last_exception = None
+    
     for path in paths:
         try:
-            response = getattr(requests, method)(
-                path.format(**kwargs), **kwargs_requests)
-        except requests.exceptions.RequestException as exc:
-            http_exceptions[path] = exc
+            # Substitute path parameters
+            formatted_path = path.format(**kwargs)
+            
+            # Get the appropriate requests method
+            request_method = getattr(requests, method.lower())
+            
+            # Make the request
+            response = request_method(formatted_path, **kwargs_requests)
+            
+            # Check for 4xx/5xx status codes
+            if response.status_code >= 400:
+                if response.status_code == 404:
+                    had_404 = True
+                    continue
+                else:
+                    # For non-404 4xx/5xx errors, raise immediately
+                    response.raise_for_status()
+            
+            # If we get here, it's a successful response (2xx/3xx)
+            return response
+            
+        except requests.exceptions.RequestException as e:
+            last_exception = e
             continue
-        if response.status_code != 404:
-            break
-
-    if response.status_code is None:
-        raise requests.exceptions.HTTPError(
-            f"No response received; HTTP Exceptions: {http_exceptions}")
-    response.raise_for_status()
-    return response
+    
+    # If we get here, no path returned a successful response
+    if had_404 and last_exception is None:
+        # Only 404s were encountered
+        raise requests.exceptions.HTTPError("404 Client Error: Not Found")
+    elif last_exception:
+        # Re-raise the last exception encountered
+        raise last_exception
+    else:
+        # No response from any path
+        raise requests.exceptions.HTTPError("No response received from any path")
 
 
 @attrs
