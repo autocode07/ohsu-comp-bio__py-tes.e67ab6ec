@@ -201,10 +201,6 @@ class HTTPClient(object):
         kwargs['headers']['Content-type'] = 'application/json'
         if self.user is not None and self.password is not None:
             kwargs['auth'] = (self.user, self.password)
-        if data:
-            kwargs['data'] = data
         if params:
             kwargs['params'] = params
-        if self.token:
-            kwargs['headers']['Authorization'] = f"Bearer {self.token}"
         return kwargs
