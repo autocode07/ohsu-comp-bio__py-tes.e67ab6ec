@@ -370,16 +370,14 @@ class ServiceInfoRequest(Base):
 
 
 @attrs
+@attrs
 class ServiceInfo(Base):
-    name: Optional[str] = attrib(
-        default=None, converter=strconv, validator=optional(instance_of(str))
-    )
-    doc: Optional[str] = attrib(
-        default=None, converter=strconv, validator=optional(instance_of(str))
-    )
-    storage: Optional[List[str]] = attrib(
-        default=None, converter=strconv, validator=optional(list_of(str))
-    )
+    name: Optional[str] = attrib(default=None, converter=strconv, validator
+        =optional(instance_of(str)))
+    doc: Optional[str] = attrib(default=None, converter=strconv, validator=
+        optional(instance_of(str)))
+    storage: Optional[List[str]] = attrib(default=None, converter=strconv,
+        validator=optional(list_of(str)))
 
 
 @attrs
