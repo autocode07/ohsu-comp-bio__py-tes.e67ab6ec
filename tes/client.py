@@ -153,24 +153,6 @@ class HTTPClient(object):
                      task_id=req.id)
         return None
 
-    def list_tasks(
-        self, view: str = "MINIMAL", page_size: Optional[int] = None,
-        page_token: Optional[str] = None
-    ) -> ListTasksResponse:
-        req = ListTasksRequest(
-            view=view,
-            page_size=page_size,
-            page_token=page_token,
-            name_prefix=None,
-            project=None
-        )
-        msg: Dict = req.as_dict()
-
-        kwargs: Dict[str, Any] = self._request_params(params=msg)
-        paths = append_suffixes_to_url(self.urls, ["/tasks"])
-        response = send_request(paths=paths, kwargs_requests=kwargs)
-        return unmarshal(response.json(), ListTasksResponse)
-
     def wait(self, task_id: str, timeout=None) -> Task:
         def check_success(data: Task) -> bool:
             return data.state not in ["QUEUED", "RUNNING", "INITIALIZING"]
