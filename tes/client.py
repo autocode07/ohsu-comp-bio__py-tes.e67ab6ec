@@ -91,7 +91,7 @@ def send_request(
 
 
 @attrs
-class HTTPClient(object):
+class HTTPClient():
     url: str = attrib(validator=instance_of(str))
     timeout: int = attrib(default=10, validator=instance_of(int))
     user: Optional[str] = attrib(
