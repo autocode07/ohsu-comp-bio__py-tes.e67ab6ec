@@ -109,12 +109,10 @@ class HTTPClient(object):
 
     @url.validator  # type: ignore
     def __check_url(self, attribute, value):
-        u = urlparse(value)
-        if u.scheme not in ["http", "https"]:
-            raise ValueError(
-                "Unsupported URL scheme - must be one of [%s,%s]"
-                % ("http", "https")
-            )
+        """TODO: Implement this function"""
+        parsed = urlparse(value)
+        if not parsed.scheme or not parsed.netloc:
+            raise ValueError(f"Invalid URL: {value}")
 
     def get_service_info(self) -> ServiceInfo:
         kwargs: Dict[str, Any] = self._request_params()
