@@ -285,8 +285,6 @@ class Task(Base):
     def is_valid(self) -> Tuple[bool, Union[None, TypeError]]:
         errs = []
         if self.executors is None or len(self.executors) == 0:
-            errs.append("Must provide one or more Executors")
-        else:
             for e in self.executors:
                 if e.image is None:
                     errs.append("Executor image must be provided")
@@ -307,6 +305,8 @@ class Task(Base):
                             errs.append(
                                 "Executor env keys and values must be StrType"
                             )
+        else:
+            errs.append("Must provide one or more Executors")
 
         if self.inputs is not None:
             for i in self.inputs:
